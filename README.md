@@ -1,24 +1,32 @@
 # novels_lists
 
 匿名の作家さんの全作品情報を集約するリポジトリです。
+検索ページはここから動的に読み取ります。
 
 ## フォルダ構造
 
 ```
-AWN-0001/          ← 通し番号まで（作品群）
-  A/               ← 一次作品
-    _meta.json     ← 検索用メタデータ（必須）
-    overview.md    ← 概要
-    introduction.md ← 紹介文
-    characters/    ← キャラクターフォルダ（任意）
-    ...            ← その他任意の設定ファイル
-  B/               ← 派生・設定・二次系統
-    _meta.json
-    ...
-AWN-0002/
+AWN-0001/
   A/
+    _meta.json          ← 基本メタ（必須。検索・表示用）
+    links.json          ← URL集（カクヨム、特設、その他）
+    banner.json         ← バナー設定（任意。オーバーレイ強度など）
+    overview.md
+    introduction.md
+    characters/
+      キャラ名.md
+    world.md
+    skills.md
+    Banner.jpg | Banner.png | Banner.gif   ← カバー画像（いずれか）
+    ...
+  B/
     ...
 ```
 
-- ファイルの有無は自由。`_meta.json` があれば検索対象になります。
-- 検索ページはこのリポジトリから動的に読み取ります。
+### 主要ファイル
+- `_meta.json` : id, title, shortTitle, genre, status, synopsis, tags, order, featured, contest など
+- `links.json` : kakuyomu, specialSite, other urls
+- `banner.json` : overlayOpacity (0-1), objectPosition など
+- Banner.* : 自動でカバー表示。マウス追従パララックス対応
+
+ファイルは必要なものだけ置くでOKです。
